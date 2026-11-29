@@ -56,6 +56,11 @@ jobs:
           printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/UtaViewer" --no-sandbox "$@"\n' > UtaViewer-linux-x64/start-utaviewer.sh
           chmod +x UtaViewer-linux-x64/start-utaviewer.sh UtaViewer-linux-x64/UtaViewer
           tar -czf "$GITHUB_WORKSPACE/${{ matrix.name }}.tar.gz" UtaViewer-linux-x64
+          # AppImage: one file that runs on any distro
+          curl -sSL -o "$RUNNER_TEMP/appimagetool" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          cd "$RUNNER_TEMP"
+          bash "$GITHUB_WORKSPACE/desktop/make-appimage.sh" "$GITHUB_WORKSPACE/desktop/dist/UtaViewer-linux-x64" "$GITHUB_WORKSPACE/desktop/icons/icon.png" "$GITHUB_WORKSPACE/${{ matrix.name }}.AppImage" "$RUNNER_TEMP/appimagetool"
 
       - uses: actions/upload-artifact@v6
         with:
@@ -63,6 +68,7 @@ jobs:
           path: |
             ${{ matrix.name }}.zip
             ${{ matrix.name }}.tar.gz
+            ${{ matrix.name }}.AppImage
           if-no-files-found: error
 
   release:
