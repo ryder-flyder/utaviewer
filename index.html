@@ -26,6 +26,7 @@
       <a class="btn" id="btnGit" href="https://github.com/ryder-flyder/utaviewer" target="_blank" rel="noopener" title="UtaViewer on GitHub">GitHub</a>
       <button class="btn primary" id="btnExport" type="button">Export</button>
       <input id="fileProj" type="file" multiple hidden accept=".ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
+      <input id="fileImp" type="file" hidden accept=".ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
       <input id="fileAudio" type="file" hidden accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a">
       <input id="filePort" type="file" hidden accept="image/*">
       <input id="fileLs" type="file" multiple hidden accept="image/*">
@@ -41,6 +42,7 @@
       </div>
 
       <div class="pane" data-pane="proj">
+        <div class="btns"><button class="btn small" id="btnImp" type="button" title="Add tracks from another file to the loaded project">Import tracks</button></div>
         <div id="fileList"></div>
         <div id="audioBox"></div>
         <div id="quick"></div>
@@ -224,6 +226,11 @@
  </div>
 </div>
 
+<dialog id="impDlg" aria-labelledby="impT">
+  <h2 id="impT">Import tracks</h2>
+  <div id="impBody"></div>
+  <div class="btns"><button class="btn primary" id="impOk" type="button">Import</button><button class="btn" id="impNo" type="button">Cancel</button></div>
+</dialog>
 <dialog id="help">
   <h2>Keyboard shortcuts</h2>
   <dl>

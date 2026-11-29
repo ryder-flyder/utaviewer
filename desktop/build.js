@@ -21,9 +21,21 @@ const platform = process.env.UV_PLATFORM || process.platform, arch = process.env
 const opts = {
   dir: app, name: 'UtaViewer', platform, arch, out: path.join(__dirname, 'dist'), overwrite: true, asar: true,
   icon: path.join(__dirname, 'icons', platform === 'win32' ? 'icon.ico' : platform === 'darwin' ? 'icon.icns' : 'icon.png'),
+  prune: true, derefSymlinks: true,
   appBundleId: 'io.github.ryderflyder.utaviewer', appCategoryType: 'public.app-category.video'
 };
 // Apple Silicon won't run unsigned apps, so use an ad-hoc signature
 if (platform === 'darwin') opts.osxSign = { identity: '-', identityValidation: false, optionsForFile: () => ({ hardenedRuntime: false }) };
 
-packager(opts).then(p => console.log('Built:', p.join(', '))).catch(e => { console.error(e); process.exit(1); });
+// English only: the other language packs are tens of MB the app never uses
+function slim(dir) {
+  const hits = [];
+  (function walk(d, depth) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { if (depth < 5 && !/node_modules|app\.asar/.test(e.name)) walk(f, depth + 1); if (e.name === 'locales') hits.push(f); }
+    }
+  })(dir, 0);
+  for (const l of hits) for (const f of fs.readdirSync(l)) if (f.endsWith('.pak') && f !== 'en-US.pak') fs.rmSync(path.join(l, f), { force: true });
+}
+packager(opts).then(p => { for (const d of p) { try { slim(d); } catch (e) {} } console.log('Built:', p.join(', ')); }).catch(e => { console.error(e); process.exit(1); });

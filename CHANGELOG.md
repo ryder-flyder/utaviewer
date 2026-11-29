@@ -1,14 +1,25 @@
 # Changelog
 
+## UtaViewer 1.6.0
+
+### Major features
+- Import tracks: bring tracks from another file into the project you already have, instead of replacing everything. Pick which tracks to add (Editor tab, Import tracks)
+
+### Minor additions
+- Portrait and lip sync placement: Zoom (20-400%), X and Y sliders for each character, with a reset button
+- Linux AppImage: a single file that runs on any distro (the .tar.gz is still there)
+- Desktop apps: graphics acceleration on (GPU drawing, and VA-API video encoding on Linux), the window opens without a white flash, English-only language files for a smaller download, and a covered or minimized window no longer slows a render
+- Fix: 60 fps renders in Firefox could come out at about half the frame rate. Dropped frames are now detected, other encoder settings are tried, and you are told if the browser still drops frames
+
 ## UtaViewer 1.5.1
 
 ### Major features
-- VOCALOID 7 support (.vprx), including pitch drawn with the pencil tool
-- Drawn pitch in VOCALOID 6.5 projects now shows too
+- VOCALOID 7 support (.vprx)
+- Pencil-drawn pitch now shows for VOCALOID 6.5 and 7 projects
 
 ### Minor additions
 - GitHub link in the top bar
-- Shorter labels and merged sections in the side panels
+- Shorter labels and fewer, merged sections
 
 ## UtaViewer 1.5.0
 
