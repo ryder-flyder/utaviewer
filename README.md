@@ -12,6 +12,10 @@ Synthesizer V Studio 1 and Studio 2 projects both work, and the badge on each fi
 
 You can also drop in an audio file to play along with it.
 
+## Project files
+
+Save (or Ctrl+S) writes a `.utav` file holding the whole session: notes and pitch curves, audio, background, portraits, mouth images and every setting. Open it again by dropping it in or choosing it in Add project. Audio or video over 150 MB is left out of the file, and you're told when that happens. Import tracks also reads `.utav` files. In the desktop apps you can open a `.utav` from your file manager (Open with, or drag it onto the app).
+
 ## Features
 
 **Look**
@@ -26,6 +30,7 @@ You can also drop in an audio file to play along with it.
 **On the roll**
 - A grid that follows the song's tempo
 - Optional auto-shift to keep the notes in view
+- A playhead line with its own opacity, or none
 - Character portraits behind the notes, at the opacity you choose, with zoom and X / Y sliders for each character
 - A lyric box in the corner, taken from the notes, your own text, or an .lrc file, with an optional romaji or typed second line, and any syllable can be reworded or hidden
 - UTAU lyrics cleaned up: VCV and CVVC parts, breaths and symbols are left out of the notes and the lyric box

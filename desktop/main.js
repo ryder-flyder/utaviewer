@@ -1,5 +1,6 @@
-const { app, BrowserWindow, Menu, shell, protocol, net } = require('electron');
+const { app, BrowserWindow, Menu, shell, protocol, net, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const { pathToFileURL } = require('url');
 
 const isMac = process.platform === 'darwin', isLinux = process.platform === 'linux';
@@ -45,7 +46,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1600, height: 900, minWidth: 900, minHeight: 600,
     icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0c0d10', autoHideMenuBar: true, title: 'UtaViewer', show: false,
-    webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false, spellcheck: false }
+    webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false, spellcheck: false, preload: path.join(__dirname, 'preload.js') }
   });
   // show the window once the first page is painted: no white flash, and it feels faster
   win.once('ready-to-show', () => win.show());
@@ -56,8 +57,24 @@ function createWindow() {
   return win;
 }
 
+// files the app was opened with (Windows and Linux pass them as arguments, macOS sends an event)
+const OPEN_EXT = /\.(utav|ustx|ust|mid|midi|vsq|vsqx|vpr|vprx|svp|ccs|tssln|ntpj|musicxml|mxl|xml|zip)$/i;
+const fromArgs = args => args.filter(a => !a.startsWith('-') && OPEN_EXT.test(a) && fs.existsSync(a));
+let pageReady = false, queued = fromArgs(process.argv.slice(app.isPackaged ? 1 : 2));
+function sendFiles(paths) {
+  const w = BrowserWindow.getAllWindows()[0]; if (!w) return;
+  const list = [];
+  for (const p of paths) { try { list.push({ name: path.basename(p), bytes: fs.readFileSync(p) }); } catch (e) {} }
+  if (list.length) w.webContents.send('open-files', list);
+}
+ipcMain.on('renderer-ready', () => { pageReady = true; if (queued.length) { sendFiles(queued); queued = []; } });
+app.on('open-file', (e, p) => { e.preventDefault(); if (pageReady) sendFiles([p]); else queued.push(p); });
+
 if (!app.requestSingleInstanceLock()) app.quit();
-else app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
+else app.on('second-instance', (e, argv) => {
+  const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); }
+  const f = fromArgs(argv.slice(1)); if (f.length) sendFiles(f);
+});
 
 app.whenReady().then(() => {
   protocol.handle('utaviewer', req => {

@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function h(tag, props, ...kids) {
@@ -155,6 +155,7 @@ const TIPS = {
   rowTint: 'Color each pitch class, in styles that have it.',
   window: 'Seconds on screen. Keys: + and -.',
   playPos: 'Playhead position.',
+  playOp: 'Playhead line opacity. 0 hides it.',
   pad: 'Extra rows above and below.',
   gridDiv: 'Grid detail.',
   follow: 'Scroll to keep notes in view.',
@@ -164,6 +165,7 @@ const TIPS = {
 // hints for fixed parts of the page, by selector
 const STATIC_TIPS = [
   ['#btnProj', 'Add project files. Only UST files layer; others replace.'],
+  ['#btnSave', 'Save everything as a .utav project. Ctrl+S.'],
   ['#btnAudio', 'Add the song audio.'],
   ['#btnTheme', 'App theme only.'],
   ['#btnTips', 'Hover hints on or off.'],
@@ -316,6 +318,7 @@ const FXDEF = [
   { k: 'rowTint', t: 'toggle', l: 'Row tints' },
   { k: 'window', t: 'range', l: 'Time window', min: 2, max: 24, step: 0.5, u: 's' },
   { k: 'playPos', t: 'range', l: 'Playhead position', min: 5, max: 70, step: 1, u: '%' },
+  { k: 'playOp', t: 'range', l: 'Playhead opacity', min: 0, max: 100, step: 5, u: '%' },
   { k: 'pad', t: 'range', l: 'Pitch padding', min: 0, max: 12, step: 1, u: 'st' },
   { k: 'gridDiv', t: 'select', l: 'Grid', opts: [['auto', 'Auto'], ['1', 'Beats'], ['2', '8th notes'], ['4', '16th notes']] },
   { k: 'follow', t: 'toggle', l: 'Follow notes' },
@@ -327,7 +330,7 @@ const FXDEF = [
   { k: 'pvFps', t: 'select', l: 'Frame rate', opts: [['max', 'Max'], ['30', '30 fps']] },
   { k: 'pvLite', t: 'toggle', l: 'Light preview' }
 ];
-const FX0 = { wfStyle: 'off', wfW: 100, wfH: 100, wfPX: 50, wfPY: 50, wfColor: 'theme', wfColA: '#39c5bb', wfColB: '#ff6fae', wfOpacity: 60, wfGain: 100, wfOver: false, wfScopeW: 2.5, wfScopeY: 50, wfBarN: 64, wfBarH: 55, wfBarPos: 'bottom', wfKeyLen: 55, wfKeySide: 'left', highlight: true, flash: true, progress: true, glow: 14, glowColor: 'track', sparks: true, pulse: false, pitch: true, pitchMode: 'reveal', pitchColor: 'theme', pitchW: 3, lineGap: 0.35, trail: 1.4, head: true, bend: 2, lyrics: true, lyricMode: 'auto', lyricSize: 100, noteH: 78, round: 20, outline: 0, dim: 45, rows: true, rowTint: true, window: 6, playPos: 25, pad: 3, gridDiv: 'auto', follow: false, followSens: 3, followRows: 24, keys: true, grid: true, lyrShow: false, lyrSrc: 'notes', lyrPos: 'br', lyrSize: 100, lyrKaraoke: true, lyrBox: true, lyrNext: false, portShow: false, portPos: 'r', portSize: 90, portOpacity: 30, portReact: true, bgDim: 40, bgBlur: 0, lyr2: 'off', lyFont: 'sans', lyWeight: 'auto', lyItalic: false, lyCase: 'asis', lySpacing: 0, lyColor: 'auto', lyColorC: '#ffffff', lyOut: 0, lyShadow: false, lyrRoll: false, lbFont: 'sans', lbWeight: '650', lbItalic: false, lbCase: 'asis', lbSpacing: 0, lbAlign: 'left', lbLine: 130, lbSec: 62, lbColor: 'theme', lbColorC: '#ffffff', lbLit: 'theme', lbLitC: '#ffd54a', lbOut: 0, lbShadow: false, lbPanel: 'theme', lbPanelC: '#000000', lbPanelA: 80, lbRadius: 14, lbPad: 100, lbKStyle: 'switch', lbUnsung: 62, pvQ: 'auto', pvFps: 'max', pvLite: false, utauClean: true, lsOn: false, lsSize: 90, lsPos: 'r', lsOpacity: 100, lsHold: 60, lsFade: 0, lsPop: 0 };
+const FX0 = { playOp: 100, wfStyle: 'off', wfW: 100, wfH: 100, wfPX: 50, wfPY: 50, wfColor: 'theme', wfColA: '#39c5bb', wfColB: '#ff6fae', wfOpacity: 60, wfGain: 100, wfOver: false, wfScopeW: 2.5, wfScopeY: 50, wfBarN: 64, wfBarH: 55, wfBarPos: 'bottom', wfKeyLen: 55, wfKeySide: 'left', highlight: true, flash: true, progress: true, glow: 14, glowColor: 'track', sparks: true, pulse: false, pitch: true, pitchMode: 'reveal', pitchColor: 'theme', pitchW: 3, lineGap: 0.35, trail: 1.4, head: true, bend: 2, lyrics: true, lyricMode: 'auto', lyricSize: 100, noteH: 78, round: 20, outline: 0, dim: 45, rows: true, rowTint: true, window: 6, playPos: 25, pad: 3, gridDiv: 'auto', follow: false, followSens: 3, followRows: 24, keys: true, grid: true, lyrShow: false, lyrSrc: 'notes', lyrPos: 'br', lyrSize: 100, lyrKaraoke: true, lyrBox: true, lyrNext: false, portShow: false, portPos: 'r', portSize: 90, portOpacity: 30, portReact: true, bgDim: 40, bgBlur: 0, lyr2: 'off', lyFont: 'sans', lyWeight: 'auto', lyItalic: false, lyCase: 'asis', lySpacing: 0, lyColor: 'auto', lyColorC: '#ffffff', lyOut: 0, lyShadow: false, lyrRoll: false, lbFont: 'sans', lbWeight: '650', lbItalic: false, lbCase: 'asis', lbSpacing: 0, lbAlign: 'left', lbLine: 130, lbSec: 62, lbColor: 'theme', lbColorC: '#ffffff', lbLit: 'theme', lbLitC: '#ffd54a', lbOut: 0, lbShadow: false, lbPanel: 'theme', lbPanelC: '#000000', lbPanelA: 80, lbRadius: 14, lbPad: 100, lbKStyle: 'switch', lbUnsung: 62, pvQ: 'auto', pvFps: 'max', pvLite: false, utauClean: true, lsOn: false, lsSize: 90, lsPos: 'r', lsOpacity: 100, lsHold: 60, lsFade: 0, lsPop: 0 };
 const STYLEKEYS = ['highlight', 'flash', 'progress', 'glow', 'glowColor', 'sparks', 'pulse', 'pitch', 'pitchMode', 'pitchColor', 'pitchW', 'lineGap', 'trail', 'head', 'noteH', 'round', 'outline', 'dim', 'rows', 'rowTint'];
 const LOOK0 = { preset: 'Default', auto: true, colors: {}, palette: null, mine: null, caption: '', size: '1920x1080', fps: '60', mbps: '16', autoMp4: true, method: 'exact', lyricText: '', lyricText2: '', lyrTrack: 'auto', bgMode: 'normal', shade: 'dark', tc: {}, pt: {}, themes: {} };
 let fx = { ...FX0 }, look = { ...LOOK0 };
@@ -431,6 +434,8 @@ function addProject(res, name) {
 // extension wins over the browser's guess: Chrome reports .mid as audio/mid
 const PROJ_EXT = ['ustx', 'ust', 'mid', 'midi', 'vsq', 'vsqx', 'vpr', 'vprx', 'svp', 'ccs', 'tssln', 'zip', 'ntpj', 'xml', 'musicxml', 'mxl'];
 async function addFiles(list) {
+  const pj = Array.from(list).filter(f => /\.utav$/i.test(f.name));
+  if (pj.length) { await openProject(pj[0]); list = Array.from(list).filter(f => !/\.utav$/i.test(f.name)); if (!list.length) return; }
   const files = Array.from(list), audio = [], proj = [];
   for (const f of files) { const e = f.name.split('.').pop().toLowerCase(); (PROJ_EXT.includes(e) ? proj : (['wav', 'mp3', 'ogg', 'flac', 'm4a', 'aac', 'opus'].includes(e) || f.type.startsWith('audio/') ? audio : proj)).push(f); }
   const errs = []; let added = 0, styled = '', vocalsMsg = '';
@@ -458,7 +463,9 @@ $('#btnImp').addEventListener('click', () => { if (!S.files.length) { msg('Load 
 $('#fileImp').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
-    const r = await parseProjectFile(f, fx.bend);
+    let r;
+    if (/\.utav$/i.test(f.name)) { const u = await UVProject.unpack(new Uint8Array(await f.arrayBuffer()), { makeTm: makeTempoMap }); r = { tracks: u.files.flatMap(x => x.tracks) }; }
+    else r = await parseProjectFile(f, fx.bend);
     if (!r.tracks.length) { msg(f.name + ' has no tracks.', 'err'); return; }
     impRes = r; impName = f.name;
     const sel = h('select', { id: 'impTo' }, S.files.map(x => h('option', { value: x.id }, x.name)));
@@ -512,8 +519,8 @@ async function loadVocals(list) {
 async function loadAudio(file) {
   try {
     await ensureCtx();
-    const ab = await file.arrayBuffer();
-    S.buf = await S.ctx.decodeAudioData(ab); S.bufName = file.name;
+    const ab = await file.arrayBuffer(), raw = new Uint8Array(ab.slice(0));
+    S.buf = await S.ctx.decodeAudioData(ab); S.bufName = file.name; S.audioRaw = { buf: S.buf, name: file.name, bytes: raw };
     if (S.playing) restartAudio();
     renderAudio(); msg('Audio: ' + file.name, 'ok');
   } catch (e) { msg('Could not read that audio. Try WAV, MP3 or OGG.', 'err'); }
@@ -817,9 +824,12 @@ function draw(T) {
     for (const p of S.parts) { const k = p.life / p.max; ctx.fillStyle = css(p.c, k * (P.light ? 0.9 : 0.8)); ctx.beginPath(); ctx.arc(p.x, p.y, p.s * (0.4 + k * 0.6), 0, 6.2832); ctx.fill(); }
     ctx.globalCompositeOperation = 'source-over';
   }
-  ctx.strokeStyle = P.play; ctx.lineWidth = Math.max(1.5, 2 * sc) * (1 + pulse * 0.9); ctx.globalAlpha = 0.9;
-  if (gl > 0) { ctx.shadowColor = P.play; ctx.shadowBlur = gl * (0.8 + pulse); }
-  ctx.beginPath(); ctx.moveTo(playX, 0); ctx.lineTo(playX, H); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  ctx.strokeStyle = P.play; ctx.lineWidth = Math.max(1.5, 2 * sc) * (1 + pulse * 0.9); ctx.globalAlpha = 0.9 * fx.playOp / 100;
+  if (fx.playOp > 0) {
+    if (gl > 0) { ctx.shadowColor = P.play; ctx.shadowBlur = gl * (0.8 + pulse); }
+    ctx.beginPath(); ctx.moveTo(playX, 0); ctx.lineTo(playX, H); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  ctx.globalAlpha = 1;
   ctx.restore();
   S.act = act; S.playX = playX; S.sc = sc;
 
@@ -1612,7 +1622,7 @@ async function setBg(file) {
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
       await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('video')); });
       if (S.bg && S.bg.url) URL.revokeObjectURL(S.bg.url);
-      S.bg = { kind: 'video', el: v, url, name: file.name }; bgSync(true);
+      S.bg = { kind: 'video', el: v, url, name: file.name, file }; bgSync(true);
     } else {
       const p = await shrink(await readAsDataURL(file), 1920, 'image/jpeg', 0.86);
       if (S.bg && S.bg.url) URL.revokeObjectURL(S.bg.url);
@@ -1708,7 +1718,7 @@ function drawWave(W, H, keysW, P, T, hi, loI, hiI, rowH, sc, playX, over) {
 }
 
 // per-character placement: zoom (% of the size set in Effects), and X / Y offsets (% of the width / height of the picture area)
-const ptOf = n => Object.assign({ z: 100, x: 0, y: 0 }, look.pt[n]);
+const ptOf = n => { const o = Object.assign({ z: 100, x: 0, y: 0 }, look.pt[n]); return { z: clamp(+o.z || 100, 20, 400), x: clamp(+o.x || 0, -100, 100), y: clamp(+o.y || 0, -100, 100) }; };
 function posCtl(name) {
   const mk = (k, label, min, max) => {
     const cur = () => ptOf(name)[k], out = h('output', null, cur() + '%');
@@ -2082,6 +2092,74 @@ function saveBlobAs(blob, name) {
   const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); return Promise.resolve();
 }
+
+// project files (.utav): save and open the whole session, see project.js
+const projName = () => ((S.files[0] || {}).name || 'utaviewer').replace(/\.[^.]+$/, '');
+async function saveProject() {
+  if (!S.files.length) { msg('Load a project first.', 'err'); return; }
+  try {
+    msg('Saving project...');
+    const ls = [], ports = [];
+    for (const [track, set] of S.ls) for (const k in set) if (set[k] && set[k].data) ls.push({ track, key: k, dataUrl: set[k].data });
+    for (const [track, p] of S.ports) if (p && p.data) ports.push({ track, dataUrl: p.data });
+    let audio = null;
+    if (S.buf) {
+      const raw = S.audioRaw && S.audioRaw.buf === S.buf ? S.audioRaw : null;
+      audio = { name: S.bufName, shift: S.shift };
+      if (raw) audio.bytes = raw.bytes; else audio.wav = { sampleRate: S.buf.sampleRate, channels: Array.from({ length: Math.min(2, S.buf.numberOfChannels) }, (_, c) => S.buf.getChannelData(c)) };
+    }
+    let bg = null;
+    if (S.bg) bg = S.bg.kind === 'video' ? (S.bg.file ? { kind: 'video', name: S.bg.name, mime: S.bg.file.type, bytes: new Uint8Array(await S.bg.file.arrayBuffer()) } : null) : { kind: 'image', name: S.bg.name, dataUrl: S.bg.data };
+    const res = await UVProject.pack({ files: S.files, audio, ls, ports, bg, fx, look, time: S.time, ci: S.ci, appVersion: VERSION });
+    await saveBlobAs(new Blob([res.data], { type: 'application/zip' }), projName() + UVProject.EXT);
+    msg('Project saved.' + (res.skipped.length ? ' Left out (too large): ' + res.skipped.join(', ') + '.' : ''), res.skipped.length ? 'err' : 'ok');
+  } catch (e) { msg('Could not save the project. ' + (e && e.message || ''), 'err'); }
+}
+async function openProject(file) {
+  let r;
+  try { r = await UVProject.unpack(new Uint8Array(await file.arrayBuffer()), { makeTm: makeTempoMap }); }
+  catch (e) { msg(file.name + ': ' + (e && e.message || 'could not be read'), 'err'); return; }
+  pause(); stopSrc();
+  // settings: plain values only, anything else falls back to the defaults
+  const nfx = { ...FX0 }; for (const k in r.fx) if (k !== '__proto__' && (r.fx[k] === null || typeof r.fx[k] !== 'object')) nfx[k] = r.fx[k];
+  for (const k of Object.keys(fx)) delete fx[k]; Object.assign(fx, nfx);
+  for (const k of Object.keys(look)) delete look[k]; Object.assign(look, LOOK0, r.look); delete look.__proto__;
+  if (!look.colors || typeof look.colors !== 'object') look.colors = {};
+  for (const k of ['tc', 'pt', 'ta', 'lo', 'themes']) if (!look[k] || typeof look[k] !== 'object') look[k] = {};
+  PRESETS['My theme'] = look.mine || Object.assign({}, PRESETS.Default, { g: 'Yours', fx: {} });
+  for (const n in look.themes) { const P = cleanTheme({ dark: look.themes[n], light: look.themes[n].alt, fx: look.themes[n].fx }); if (P) PRESETS[n] = P; else delete look.themes[n]; }
+  if (OLD_NAMES[look.preset]) look.preset = OLD_NAMES[look.preset];
+  if (!PRESETS[look.preset]) look.preset = 'Default';
+  // content
+  S.files = r.files.map(f => Object.assign(f, { id: S.nextId++ })); S.ci = r.ci;
+  S.ls = new Map(); S.ports = new Map(); S.audioRaw = null; S.buf = null; S.bufName = ''; S.shift = 0;
+  const bad = [];
+  for (const l of r.ls) { try { const img = await imgFromSrc(l.dataUrl), set = S.ls.get(l.track) || {}; set[l.key] = { data: l.dataUrl, img }; S.ls.set(l.track, set); } catch (e) { bad.push('image'); } }
+  for (const p of r.ports) { try { S.ports.set(p.track, { data: p.dataUrl, img: await imgFromSrc(p.dataUrl) }); } catch (e) { bad.push('portrait'); } }
+  if (r.audio) {
+    try { await ensureCtx(); S.buf = await S.ctx.decodeAudioData(r.audio.bytes.slice().buffer); S.bufName = r.audio.name; S.shift = r.audio.shift; S.audioRaw = { buf: S.buf, name: r.audio.name, bytes: r.audio.bytes }; }
+    catch (e) { bad.push('audio'); }
+  }
+  clearBg();
+  if (r.bg) {
+    try {
+      if (r.bg.kind === 'video') await setBg(new File([r.bg.bytes], r.bg.name, { type: r.bg.mime || 'video/mp4' }));
+      else S.bg = { kind: 'image', el: await imgFromSrc(r.bg.dataUrl), data: r.bg.dataUrl, name: r.bg.name };
+    } catch (e) { bad.push('background'); }
+  }
+  // interface
+  S.time = clamp(r.time, 0, 1e6); S.prevT = S.time; S.parts.length = 0; S.loop = { a: null, b: null, on: false };
+  applyUtauMode(); updateP(); setSize();
+  for (const k in ctrlRefs) syncControl(k);
+  syncWf(); syncWhen(); syncVisInputs(); syncColorInputs(); buildPresets(); syncShade(); syncAspect(); syncBgMode();
+  $('#size').value = look.size; $('#caption').value = look.caption; $('#fps').value = look.fps; $('#mbps').value = look.mbps; $('#autoMp4').checked = !!look.autoMp4; $('#autoStyle').checked = !!look.auto;
+  S.linesDirty = true; recalc(); renderProjects(); renderAudio(); renderLs(); renderVis(); save();
+  msg('Opened ' + file.name + '.' + (bad.length ? ' Could not restore: ' + [...new Set(bad)].join(', ') + '.' : ''), bad.length ? 'err' : 'ok');
+}
+$('#btnSave').addEventListener('click', saveProject);
+// the desktop app passes in files it was opened with
+if (window.uvDesktop) window.uvDesktop.onOpenFiles(list => addFiles(list.map(x => new File([x.bytes], x.name))));
+window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.code === 'KeyS') { e.preventDefault(); saveProject(); } });
 $('#themeName').value = look.preset === 'Default' || look.preset === 'My theme' ? '' : look.preset;
 $('#themeSave').addEventListener('click', async () => {
   const cur = PRESETS[look.preset] || PRESETS.Default;

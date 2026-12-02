@@ -20,13 +20,14 @@
     <div class="actions">
       <button class="btn" id="btnProj" type="button">Add project</button>
       <button class="btn" id="btnAudio" type="button">Add audio</button>
+      <button class="btn" id="btnSave" type="button">Save</button>
       <button class="btn" id="btnTheme" type="button" title="Switch between automatic, light and dark">Theme: Auto</button>
       <button class="btn" id="btnTips" type="button" aria-pressed="true">Tips: On</button>
       <button class="btn" id="btnHelp" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
       <a class="btn" id="btnGit" href="https://github.com/ryder-flyder/utaviewer" target="_blank" rel="noopener" title="UtaViewer on GitHub">GitHub</a>
       <button class="btn primary" id="btnExport" type="button">Export</button>
-      <input id="fileProj" type="file" multiple hidden accept=".ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
-      <input id="fileImp" type="file" hidden accept=".ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
+      <input id="fileProj" type="file" multiple hidden accept=".utav,.ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
+      <input id="fileImp" type="file" hidden accept=".utav,.ustx,.ust,.mid,.midi,.vsq,.vsqx,.vpr,.vprx,.svp,.ccs,.tssln,.zip,.ntpj,.xml,.musicxml,.mxl">
       <input id="fileAudio" type="file" hidden accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a">
       <input id="filePort" type="file" hidden accept="image/*">
       <input id="fileLs" type="file" multiple hidden accept="image/*">
@@ -254,6 +255,7 @@
 <script src="vendor/jszip.min.js"></script>
 <script src="parsers.js"></script>
 <script src="lyrics.js"></script>
+<script src="project.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

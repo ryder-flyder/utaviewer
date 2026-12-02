@@ -1,5 +1,15 @@
 # Changelog
 
+## UtaViewer 1.7.0
+
+### Major features
+- Project files (.utav): save your whole session, with the notes and pitch curves, audio, background, portraits, mouth images and every setting, then open it later to carry on exactly where you left off. Save button or Ctrl+S. In the desktop apps you can also open a .utav straight from your file manager
+- Import tracks now accepts .utav files too
+
+### Minor additions
+- Playhead opacity slider (0 hides the line)
+- Fix: the desktop apps were missing a file needed for saving projects
+
 ## UtaViewer 1.6.0
 
 ### Major features
