@@ -7,20 +7,23 @@ const root = path.join(__dirname, '..');
 const app = path.join(__dirname, 'app');
 fs.rmSync(app, { recursive: true, force: true });
 fs.mkdirSync(app, { recursive: true });
-for (const f of ['index.html', 'style.css', 'parsers.js', 'lyrics.js', 'project.js', 'app.js', 'favicon.svg', 'LICENSE']) fs.copyFileSync(path.join(root, f), path.join(app, f));
+for (const f of ['index.html', 'style.css', 'parsers.js', 'lyrics.js', 'project.js', 'i18n.js', 'core.js', 'files.js', 'draw.js', 'export.js', 'panels.js', 'visuals.js', 'lipsync.js', 'editor.js', 'session.js', 'queue.js', 'tips.js', 'history.js', 'exportui.js', 'a11y.js', 'tracks.js', 'timeline.js', 'viewzoom.js', 'exportdlg.js', 'mode.js', 'main.js', 'favicon.svg', 'LICENSE']) fs.copyFileSync(path.join(root, f), path.join(app, f));
 fs.cpSync(path.join(root, 'vendor'), path.join(app, 'vendor'), { recursive: true });
+fs.cpSync(path.join(root, 'lang'), path.join(app, 'lang'), { recursive: true });
+fs.mkdirSync(path.join(app, 'docs'), { recursive: true });
+fs.copyFileSync(path.join(root, 'docs', 'UtaViewer-Manual.pdf'), path.join(app, 'docs', 'UtaViewer-Manual.pdf'));
 fs.copyFileSync(path.join(__dirname, 'main.js'), path.join(app, 'main.js'));
 fs.copyFileSync(path.join(__dirname, 'preload.js'), path.join(app, 'preload.js'));
 fs.copyFileSync(path.join(__dirname, 'icons', 'icon.png'), path.join(app, 'icon.png'));
 fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({
   name: 'utaviewer', productName: 'UtaViewer', version: require('./package.json').version,
-  description: 'View vocal synth project files on a piano roll and export them as video.',
+  description: 'Vocal synth project viewer and video exporter.',
   main: 'main.js', license: 'MIT'
 }, null, 2));
 
 const platform = process.env.UV_PLATFORM || process.platform, arch = process.env.UV_ARCH || process.arch;
 const opts = {
-  dir: app, name: 'UtaViewer', platform, arch, out: path.join(__dirname, 'dist'), overwrite: true, asar: true,
+  dir: app, name: 'UtaViewer', platform, arch, out: path.join(__dirname, 'dist'), overwrite: true, asar: { unpackDir: 'docs' },
   icon: path.join(__dirname, 'icons', platform === 'win32' ? 'icon.ico' : platform === 'darwin' ? 'icon.icns' : 'icon.png'),
   prune: true, derefSymlinks: true,
   extendInfo: { CFBundleDocumentTypes: [{ CFBundleTypeName: 'UtaViewer project', CFBundleTypeRole: 'Editor', LSHandlerRank: 'Owner', CFBundleTypeExtensions: ['utav'] }] },

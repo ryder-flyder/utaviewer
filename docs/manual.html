@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>UtaViewer Manual</title>
+<style>
+@font-face{font-family:"Montserrat";font-weight:100 900;src:url(../vendor/fonts/montserrat-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20C0}
+@font-face{font-family:"Montserrat";font-weight:100 900;src:url(../vendor/fonts/montserrat-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@page{size:A4;margin:20mm 18mm 20mm}
+body{font-family:"Montserrat",sans-serif;font-size:10pt;line-height:1.55;color:#1b1b1e;margin:0}
+h1{font-size:26pt;margin:0 0 4pt;font-weight:650}
+.ver{color:#63636b;font-size:10pt;margin:0 0 22pt}
+h2{font-size:14pt;margin:22pt 0 6pt;padding-top:8pt;border-top:1.5pt solid #1b1b1e;break-after:avoid;font-weight:650}
+h3{font-size:10.5pt;margin:12pt 0 3pt;break-after:avoid;font-weight:650}
+p{margin:0 0 6pt}
+ul,ol{margin:0 0 6pt;padding-left:16pt}li{margin:0 0 2pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt;break-inside:avoid}
+th,td{text-align:left;vertical-align:top;border-bottom:.5pt solid #c4c4ca;padding:3pt 6pt 3pt 0}
+th{font-size:8.5pt;text-transform:uppercase;letter-spacing:.06em;color:#63636b;border-bottom:1pt solid #1b1b1e}
+code,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9pt}
+kbd{border:.5pt solid #8c8c93;border-radius:2pt;padding:0 3pt}
+.toc{columns:2;column-gap:24pt;margin:0 0 8pt;padding-left:16pt}
+.toc li{margin:0 0 3pt}
+.note{border-left:2pt solid #d9730d;padding:2pt 0 2pt 8pt;margin:6pt 0}
+</style></head><body>
+<h1>UtaViewer</h1>
+<p class="ver">Manual, version 2.0</p>
+
+<ol class="toc">
+<li>Getting started</li><li>Supported files</li><li>Media panel</li><li>Visuals</li><li>Themes</li><li>Exporting</li><li>Timeline and playback</li><li>Project files</li><li>Keyboard shortcuts</li><li>Languages</li><li>Desktop apps</li><li>Troubleshooting</li>
+</ol>
+
+<h2>1. Getting started</h2>
+<p>Drop a project file onto the window, or press <b>Import</b>. The piano roll appears and takes the look of the program the file came from. Press <kbd>Space</kbd> to play it. When you like what you see, press <b>Export</b>, choose a preset and press <b>Render video</b>. When the render finishes the dialog comes back so you can save the file.</p>
+<p>Audio goes in the same way. Drop a WAV, MP3, OGG, FLAC or M4A file next to the project, or import it afterwards. Without audio the video has no sound, and the Export dialog says so.</p>
+<p>Nothing is uploaded. Files are read and rendered on your computer.</p>
+
+<h3>Simple and Advanced</h3>
+<p>The switch in the middle of the top bar picks the workspace, and the app remembers your choice. Simple shows only the preview and the play controls. Import a file, press Export, done. Advanced adds the Media panel on the left, the Visuals and Themes panels on the right, the timeline, Save, undo and redo, and every option in the Export dialog.</p>
+<p>In Advanced, the three small buttons next to undo hide or show the Media panel, the timeline and the right panels. Drag the thin bars between panels to resize them. Double-click a bar to reset it.</p>
+
+<h2>2. Supported files</h2>
+<table>
+<tr><th>Format</th><th>Program</th></tr>
+<tr><td><code>.ust</code></td><td>UTAU</td></tr>
+<tr><td><code>.ustx</code></td><td>OpenUtau</td></tr>
+<tr><td><code>.vsq</code> <code>.vsqx</code></td><td>VOCALOID 2 to 4</td></tr>
+<tr><td><code>.vpr</code> <code>.vprx</code></td><td>VOCALOID 5, 6 and 7</td></tr>
+<tr><td><code>.svp</code></td><td>Synthesizer V Studio 1 and 2</td></tr>
+<tr><td><code>.ccs</code></td><td>CeVIO</td></tr>
+<tr><td><code>.tssln</code></td><td>VoiSona</td></tr>
+<tr><td><code>.mid</code></td><td>MIDI</td></tr>
+<tr><td><code>.musicxml</code> <code>.mxl</code></td><td>MusicXML</td></tr>
+<tr><td><code>.zip</code></td><td>NEUTRINO project folder</td></tr>
+<tr><td><code>.utav</code></td><td>UtaViewer project</td></tr>
+</table>
+<p>Several UST files can share one roll. Opening any other format replaces what is loaded. To add tracks from another file to the current project, use <b>Import tracks</b> in the Media panel.</p>
+<p>For NEUTRINO, zip the whole project folder, the one that holds the <code>edit</code> and <code>render</code> folders. A lone <code>.ntpj</code> file can't be read. MIDI pitch bends follow the <b>Bend range</b> setting under Visuals, Pitch curve, and it only applies to files you add afterwards.</p>
+
+<h2>3. Media panel</h2>
+<h3>Project</h3>
+<p>Each loaded file lists its tracks. Every track has a checkbox to show or hide it, a color, an opacity slider and a name. Each file also has a time offset in milliseconds.</p>
+<p>To reorder tracks, drag the grip at the left of a row, or focus it and press <kbd>↑</kbd> or <kbd>↓</kbd>. The order sets which track draws on top. To rename a track, double-click its name here or in the timeline. Colors, opacity, portraits and mouth images stay with the track when it is renamed.</p>
+<p>Audio files are listed under the tracks. Each one has an on/off box and a volume from 0 to 150%. When there is more than one, each also gets its own offset. They are mixed together for playback and export. The <b>Audio offset</b> moves all of them at once.</p>
+<h3>Images</h3>
+<p>Pick a portrait for each track. Zoom, X and Y are set per portrait, while opacity and size are under Visuals. The background can be an image or a video. Dim and blur for it are under Visuals as well.</p>
+<h3>Lip sync</h3>
+<p>Assign a mouth image to each vowel (A, I, U, E, O, N) and one for silence. These replace the portrait. To fill the whole set in one go, select several files named <code>a</code>, <code>i</code>, <code>u</code>, <code>e</code>, <code>o</code>, <code>n</code> and <code>silent</code>. Size, position, hold, blend and note pop live in the same section.</p>
+<h3>Lyric box</h3>
+<p>The lyric box takes its text from one of three places.</p>
+<table>
+<tr><th>Source</th><th>What it does</th></tr>
+<tr><td>Notes</td><td>Uses the lyrics written in the notes of the chosen track.</td></tr>
+<tr><td>Text, by phrase</td><td>Matches the lines you type to the phrases in the notes.</td></tr>
+<tr><td>Text, even</td><td>Spreads the lines you type evenly over the song.</td></tr>
+</table>
+<p>Start a line with <code>[mm:ss.xx]</code> to give it a time, as in an LRC file. The second line can show romaji or any text you type. <b>Save .lrc</b> and <b>Save .srt</b> write the timed lyrics for the export range. To change the syllable shown for one note, use <b>Lyric box text, note by note</b>. Clear a box to hide that note's syllable. <b>Undo all edits</b> puts everything back.</p>
+
+<h2>4. Visuals</h2>
+<p>This tab holds everything that changes how the roll is drawn. Each section opens and closes on its own.</p>
+<table>
+<tr><th>Section</th><th>What is in it</th></tr>
+<tr><td>Playback</td><td>Highlight, flash on start, progress fill, glow, playhead sparks, beat pulse.</td></tr>
+<tr><td>Pitch curve</td><td>Style (Reveal, Traced, Full curve, Trail), color, line width, join gap, smoothing, trail length, head dot, bend range.</td></tr>
+<tr><td>Lyric style</td><td>Font, weight, italic, case, spacing, color, outline and shadow, shared by note lyrics and the lyric box. Turn on <b>Own style</b> in either one to make it differ.</td></tr>
+<tr><td>Note lyrics</td><td>Lyrics drawn on the notes: placement, size, and the option to clean up UTAU lyrics.</td></tr>
+<tr><td>Lyric box</td><td>Corner, size, karaoke style, panel and colors.</td></tr>
+<tr><td>Images</td><td>Portrait opacity, size and position, how several portraits are arranged, and background dim and blur.</td></tr>
+<tr><td>Audio visualizer</td><td>Scope, bars, keys, area or ring, driven by the audio.</td></tr>
+<tr><td>View</td><td>Note height, rounding, outline, time window, playhead, pitch padding, grid, follow notes, piano keys.</td></tr>
+<tr><td>Preview speed</td><td>Preview quality and frame rate. Exported videos always use the full size.</td></tr>
+</table>
+<p><b>Join gap</b> sets how close two notes must be to share one pitch line. <b>Smoothing</b> rounds off corners in that line. At 0 the line matches the file exactly, and notes still start and end on their own pitch.</p>
+<p>At the bottom, <b>My styles</b> saves all the Visuals settings under a name. Pick a saved style to apply it, or type a name and press Save. Styles stay in this browser and are also stored inside <code>.utav</code> files.</p>
+
+<h2>5. Themes</h2>
+<p><b>Match file style</b> picks the look of the source program when you load a file. Turn it off to keep your own theme. The themes are grouped as editor styles, characters, and color themes (black or white plus one color). Dark and light versions are chosen under <b>Viewer look</b>.</p>
+<p>Colors and the six-color palette can be edited. <b>Apply palette to tracks</b> recolors the tracks from it. <b>Save as My theme</b> keeps the current colors in this browser, and <b>Save theme file</b> writes a small JSON file you can pass to someone else. A theme file holds colors and effects only. <b>Caption</b> puts a title in the top left corner of the video.</p>
+
+<h2>6. Exporting</h2>
+<p>The Export button opens a dialog. If a render is running when you close it, the render carries on and the button shows the progress. In Simple you only see the preset list and Render video. Advanced shows the rest.</p>
+<table>
+<tr><th>Setting</th><th>Notes</th></tr>
+<tr><td>Preset</td><td>Sets size, frame rate, quality and background in one go. Changing any of those later switches the preset to Custom.</td></tr>
+<tr><td>Size</td><td>A common size, or any width and height from 64 to 4096 pixels. Use even numbers.</td></tr>
+<tr><td>Frame rate</td><td>30 or 60 fps.</td></tr>
+<tr><td>Quality</td><td>4, 8 or 16 Mbps. Higher looks better and makes a bigger file.</td></tr>
+<tr><td>Background</td><td>Normal, Transparent, or Green screen (pure #00ff00).</td></tr>
+<tr><td>Range</td><td>From and To, in seconds. Leave a box empty for the start or the end. Playhead fills it from the current position.</td></tr>
+</table>
+<p>Under the settings, a line shows the duration, the frame count and a rough file size. It warns you when the render may run out of memory.</p>
+<h3>Render method</h3>
+<p><b>Exact frames</b> draws each frame at its own time, so the frame rate is right even on a slow computer. It needs Chrome, Edge or the desktop app. <b>Live recording</b> records the screen as it plays. You have to keep the tab open, and a slow computer can drop frames.</p>
+<h3>Transparent video</h3>
+<p>Transparent always uses exact frames and saves a <code>.mov</code>. The Animation codec is smaller, at roughly 12 MB per second at 1080p. ProRes 4444 is larger, at roughly 40 MB per second. The whole file is built in memory, so keep transparent clips short. Turn off <b>Piano keys</b> under Visuals if you want notes only.</p>
+<h3>One video per track</h3>
+<p>This renders each visible track by itself, one after another, and saves each file as <i>project-track-utaviewer</i>. You need at least two visible tracks. Everything else stays as you set it.</p>
+<h3>Converting</h3>
+<p>Live recordings come out as WebM. <b>Auto convert</b> turns them into MP4 when the render ends, or adds the missing length. The result area has <b>Convert to MP4</b> and <b>Fix length</b> buttons if you want to do it by hand.</p>
+<h3>Render queue</h3>
+<p>Add several project files, plus audio with matching names, and the queue renders them one after another with the current settings.</p>
+
+<h2>7. Timeline and playback</h2>
+<p>Click the timeline to move the playhead. Drag the audio lane to slide the audio, and hold <kbd>Alt</kbd> to move it freely instead of in steps. The strip above the tracks shows the whole song. Drag it to scroll, or double-click to jump.</p>
+<p>To loop a section, <kbd>Shift</kbd>-drag on the timeline, or press <kbd>[</kbd> and <kbd>]</kbd> at the playhead. <kbd>R</kbd> turns the loop on and off, and <kbd>Esc</kbd> clears it.</p>
+<p>Markers mark places in the song. Press <kbd>M</kbd> or double-click the ruler to add one. Click a marker to jump to it, double-click to rename it, right-click to remove it. <kbd>,</kbd> and <kbd>.</kbd> go to the previous and next marker. With <b>Snap to beats</b> on, seeks, markers and loop points land on the nearest beat of the project's tempo, or the nearest half beat when you are zoomed in.</p>
+<p>To zoom the preview, scroll the mouse wheel over it. The zoom centers on the pointer and goes up to 800%. Drag to pan, double-click to zoom in or back to fit, or use the buttons in its corner. <kbd>Z</kbd> steps through 200%, 400% and fit, and <kbd>0</kbd> fits. On a touch screen, pinch. This only changes what you see, never the export.</p>
+<p>The Zoom slider in the timeline bar changes the timeline scale. <kbd>+</kbd> and <kbd>-</kbd> change how much time the roll shows.</p>
+<p>Undo and redo cover settings, markers, audio volume and offsets, and each track's visibility, color, opacity, offset, order and name. Loading or removing a project starts a new history.</p>
+
+<h2>8. Project files</h2>
+<p><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes a <code>.utav</code> file. It holds the notes and pitch curves, the audio files with their volumes and offsets, markers, track order and names, the background, portraits, mouth images and all settings. Open it by dropping it on the window or with <b>Import</b>. Audio or video over 150 MB is left out, and the app tells you when that happens. <b>Import tracks</b> reads <code>.utav</code> files too. The desktop apps open them from the file manager.</p>
+
+<h2>9. Keyboard shortcuts</h2>
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Play or pause</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Back or forward 2 seconds (10 with <kbd>Shift</kbd>)</td></tr>
+<tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Start or end</td></tr>
+<tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>Zoom the time window</td></tr>
+<tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+<tr><td><kbd>L</kbd></td><td>Lyric box on or off</td></tr>
+<tr><td><kbd>[</kbd> <kbd>]</kbd> <kbd>R</kbd> <kbd>Esc</kbd></td><td>Loop start, loop end, loop on or off, clear loop</td></tr>
+<tr><td><kbd>Z</kbd> <kbd>0</kbd></td><td>Zoom the preview, fit the preview</td></tr>
+<tr><td><kbd>M</kbd> <kbd>,</kbd> <kbd>.</kbd></td><td>Add marker, previous marker, next marker</td></tr>
+<tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Media, Visuals, Themes</td></tr>
+<tr><td><kbd>4</kbd></td><td>Export</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Undo, redo</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save project</td></tr>
+<tr><td><kbd>?</kbd></td><td>Show the shortcut list</td></tr>
+</table>
+<p>To change a key, open <b>More, Shortcuts</b>, click the key and press the new one. <b>Reset keys</b> puts the defaults back. In Simple, keys 1 to 3 change nothing you can see, because those panels are hidden.</p>
+
+<h2>10. Languages</h2>
+<p>Pick a language under <b>More, Language</b>. The app remembers it. The language files are plain JSON in the <code>lang</code> folder. To add one, copy <code>en.json</code>, translate the values, and add the file name to the list in <code>i18n.js</code>. Lyrics and file names are never translated.</p>
+
+<h2>11. Desktop apps</h2>
+<p>If the window comes up blank or glitchy, start the app with <code>--software</code> (or set <code>UTAVIEWER_SOFTWARE=1</code>) to turn off hardware rendering. <code>--low-memory</code> makes it use less memory. On Linux, run <code>chmod +x</code> on the AppImage first.</p>
+
+<h2>12. Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>What to try</th></tr>
+<tr><td>Firefox video is not at the chosen frame rate</td><td>Firefox's encoder drops frames. Use Chrome, Edge or the desktop app for exact frames. The app warns you when frames were lost.</td></tr>
+<tr><td>A transparent render runs out of memory</td><td>Use a shorter range or a smaller size.</td></tr>
+<tr><td>A size or frame rate fails to encode</td><td>Try 30 fps or a smaller size.</td></tr>
+<tr><td>Lyrics show boxes instead of letters</td><td>The lyric font comes from your computer. Install one that has those characters.</td></tr>
+<tr><td>A file will not load</td><td>Check the list in section 2. If the file came from a very new version of its program, save it again from the original.</td></tr>
+<tr><td>The audio is out of sync</td><td>Drag the audio lane, or type an offset in the Media panel.</td></tr>
+<tr><td>Keys 1, 2 and 3 seem to do nothing</td><td>You are in Simple. Switch to Advanced.</td></tr>
+</table>
+</body></html>

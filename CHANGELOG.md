@@ -1,10 +1,47 @@
 # Changelog
 
+## UtaViewer 2.0
+
+### Layout
+- New editor layout: Media panel on the left, preview in the middle with the timecode and play controls under it, Visuals and Themes on the right, timeline at the bottom
+- Simple and Advanced workspaces, switched in the top bar. Simple is the preview and an Export button. First start opens in Simple
+- Export is a dialog opened from the top bar instead of a tab. If you close it during a render, the render keeps going and the button shows the progress. The dialog opens again when the file is ready
+- Buttons in the top bar show or hide the Media panel, the timeline and the right panels. The choice is remembered
+- Empty window shows a drop area with an Import button. The Export button stays greyed out until something is loaded
+- Import takes audio as well as projects, so there is no separate Add audio button. Dropping several audio files at once loads all of them
+- The Quick settings section is gone because it repeated controls from Visuals. The Editor tab is now the Media panel
+- Montserrat is bundled and used for the app and the default lyric font. New dark and light themes, new logo and icons
+- Hint paragraphs and long tooltips were removed from the interface. The details are in the manual
+
+### New features
+- Several audio files at once, each with its own on/off, volume (0 to 150%) and offset. They are mixed for playback and export
+- Reorder tracks by dragging the grip, rename them by double-clicking. Colors, opacity, portraits and mouth images follow the name
+- One video per track
+- Save a set of Visuals settings as a named style (My styles)
+- Timeline markers, snap to beats, and an overview strip of the whole song
+- Preview zoom with the wheel, drag, double-click, pinch, corner buttons and the Z and 0 keys. It never changes the export
+- Undo and redo for settings, markers, audio and track changes
+- Export presets for YouTube, 4K, TikTok and Shorts, Instagram, square, transparent and green screen, plus any custom size from 64 to 4096 pixels. The dialog shows an estimated file size and warns when memory may run short
+- Save timed lyrics as .lrc or .srt
+- Optional pitch smoothing, off by default
+- Note lyrics and the lyric box now share one Lyric style section. Each can still have its own. Old saves are converted
+- Two new audio visualizers (Area and Ring) and four ways to arrange several portraits
+- Seven languages: Japanese, Spanish, Portuguese (Brazil), Chinese (Simplified), Korean, French and Russian. The translations are first drafts
+
+### Other changes
+- Keyboard shortcuts can be changed under More, Shortcuts
+- Screen reader labels on sliders and the timeline, arrow keys between tabs, a keyboard-reachable timeline and visible focus rings
+- The help text in the app was replaced by a PDF manual under More, Manual
+- `node tests/run.js` checks sample projects, undo, presets, tracks, markers, audio mixing, saved projects, the two workspaces, preview zoom and every language
+- The code is split into one file per area instead of one large file
+- Smaller Windows download
+
 ## UtaViewer 1.7.0
 
 ### Major features
 - Project files (.utav): save your whole session, with the notes and pitch curves, audio, background, portraits, mouth images and every setting, then open it later to carry on exactly where you left off. Save button or Ctrl+S. In the desktop apps you can also open a .utav straight from your file manager
 - Import tracks now accepts .utav files too
+- Exact frames for transparent video: saved as a transparent .mov (Animation or ProRes 4444) with every frame drawn at its own moment, so the frame rate is true. Works in every browser and the desktop apps. Long videos use a lot of memory, so keep transparent clips to a minute or two, or use live recording for longer ones
 
 ### Minor additions
 - Playhead opacity slider (0 hides the line)

@@ -45,7 +45,7 @@ function menu() {
 function createWindow() {
   const win = new BrowserWindow({
     width: 1600, height: 900, minWidth: 900, minHeight: 600,
-    icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0c0d10', autoHideMenuBar: true, title: 'UtaViewer', show: false,
+    icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0f0f10', autoHideMenuBar: true, title: 'UtaViewer', show: false,
     webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false, spellcheck: false, preload: path.join(__dirname, 'preload.js') }
   });
   // show the window once the first page is painted: no white flash, and it feels faster
@@ -53,7 +53,12 @@ function createWindow() {
   setTimeout(() => { if (!win.isDestroyed() && !win.isVisible()) win.show(); }, 3000);
   menu();
   win.loadURL('utaviewer://app/index.html' + (process.env.UTAVIEWER_TEST ? '?test' : ''));
-  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    // the manual ships next to the app files, outside the asar so the system PDF viewer can open it
+    if (/^utaviewer:\/\/.*\.pdf$/i.test(url)) shell.openPath(path.join(__dirname.replace('app.asar', 'app.asar.unpacked'), 'docs', 'UtaViewer-Manual.pdf'));
+    else shell.openExternal(url);
+    return { action: 'deny' };
+  });
   return win;
 }
 

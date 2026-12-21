@@ -73,8 +73,8 @@
     });
   }
 
-  // snap: { files, audio, ls, bg, fx, look, time, ci, appVersion }
-  //   audio: { name, shift, bytes?: Uint8Array, wav?: { sampleRate, channels: Float32Array[] } } | null
+  // snap: { files, stems, shift, markers, ls, bg, fx, look, time, ci, appVersion }
+  //   stems: [{ name, vol, on, off, bytes?: Uint8Array, wav?: { sampleRate, channels: Float32Array[] } }]
   //   ls:    [{ track, key, dataUrl }]     ports: [{ track, dataUrl }]
   //   bg:    { kind: 'image', name, dataUrl } | { kind: 'video', name, bytes, mime } | null
   async function pack(snap) {
@@ -86,15 +86,19 @@
     };
     zip.file('curves.bin', new Uint8Array(pf.curves.buffer, pf.curves.byteOffset, pf.curves.byteLength), { compression: 'DEFLATE' });
 
-    const a = snap.audio;
-    if (a) {
+    // audio files: each keeps its own file, volume and offset. A single file is also written as the older single audio entry
+    man.stems = []; man.shift = num(snap.shift) ? snap.shift : 0;
+    (snap.stems || []).forEach((a, i) => {
       let bytes = a.bytes, ext = extOf(a.name) || 'wav';
       if (!bytes && a.wav) { bytes = encodeWav(a.wav.channels, a.wav.sampleRate); ext = 'wav'; }
       if (bytes && bytes.length <= MAX_MEDIA) {
-        zip.file('media/audio.' + ext, bytes, { compression: 'STORE' });
-        man.audio = { name: a.name, file: 'media/audio.' + ext, shift: num(a.shift) ? a.shift : 0 };
+        const file = 'media/audio' + (i ? '-' + i : '') + '.' + ext;
+        zip.file(file, bytes, { compression: 'STORE' });
+        man.stems.push({ name: String(a.name), file, vol: num(a.vol) ? a.vol : 100, on: a.on !== false, off: num(a.off) ? a.off : 0 });
+        if (!i && snap.stems.length === 1) man.audio = { name: a.name, file, shift: man.shift };
       } else skipped.push('audio');
-    }
+    });
+    man.markers = (snap.markers || []).filter(m => m && num(m.t)).map(m => ({ t: m.t, name: String(m.name || '').slice(0, 60) }));
     (snap.ls || []).forEach((l, i) => {
       const d = dataUrlToBytes(l.dataUrl), file = 'media/ls-' + i + '.' + (MIME_EXT[d.mime] || 'png');
       zip.file(file, d.bytes, { compression: 'STORE' }); man.ls.push({ track: l.track, key: l.key, file });
@@ -132,6 +136,11 @@
 
     const read = async p => { const f = typeof p === 'string' && p.startsWith('media/') ? zip.file(p) : null; return f ? f.async('uint8array') : null; };
     if (man.audio) { const bytes = await read(man.audio.file); if (bytes) out.audio = { name: String(man.audio.name || 'Audio'), bytes, shift: num(man.audio.shift) ? man.audio.shift : 0 }; }
+    out.shift = num(man.shift) ? man.shift : null; out.stems = []; out.markers = Array.isArray(man.markers) ? man.markers : [];
+    for (const a of Array.isArray(man.stems) ? man.stems : []) {
+      const bytes = await read(a.file); if (!bytes) continue;
+      out.stems.push({ name: String(a.name || 'Audio'), bytes, vol: num(a.vol) ? Math.min(150, Math.max(0, a.vol)) : 100, on: a.on !== false, off: num(a.off) ? Math.max(0, a.off) : 0 });
+    }
     for (const l of man.ls || []) {
       const bytes = await read(l.file); if (!bytes) continue;
       out.ls.push({ track: String(l.track), key: String(l.key), dataUrl: bytesToDataUrl(bytes, EXT_MIME[extOf(l.file)] || 'image/png') });
